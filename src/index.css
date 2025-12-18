@@ -1,0 +1,241 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 25% 8%;
+    --foreground: 200 20% 95%;
+
+    --card: 220 30% 12%;
+    --card-foreground: 200 20% 95%;
+
+    --popover: 220 30% 12%;
+    --popover-foreground: 200 20% 95%;
+
+    --primary: 200 100% 50%;
+    --primary-foreground: 220 25% 8%;
+
+    --secondary: 220 25% 18%;
+    --secondary-foreground: 200 20% 95%;
+
+    --muted: 220 20% 20%;
+    --muted-foreground: 200 15% 60%;
+
+    --accent: 200 80% 40%;
+    --accent-foreground: 200 20% 95%;
+
+    --destructive: 0 85% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 200 30% 25%;
+    --input: 200 30% 20%;
+    --ring: 200 100% 50%;
+
+    --radius: 0.75rem;
+
+    /* Traffic Signal Colors */
+    --signal-green: 142 80% 45%;
+    --signal-red: 0 90% 55%;
+    --signal-amber: 38 95% 55%;
+    --signal-off: 220 10% 30%;
+
+    /* Status Colors */
+    --status-normal: 142 70% 45%;
+    --status-emergency: 0 90% 55%;
+    --status-warning: 38 95% 55%;
+
+    /* System Colors */
+    --system-info: 200 100% 50%;
+    --system-success: 142 70% 45%;
+
+    /* 3D Effects */
+    --glow-primary: 200 100% 50%;
+    --glow-emergency: 0 100% 50%;
+    --glass-bg: 220 30% 15% / 0.7;
+    --glass-border: 200 50% 40% / 0.3;
+
+    /* Gradients */
+    --gradient-dark: linear-gradient(135deg, hsl(220 25% 8%) 0%, hsl(220 30% 5%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(220 30% 14%) 0%, hsl(220 30% 10%) 100%);
+    --gradient-glow: linear-gradient(180deg, hsl(200 100% 50% / 0.15) 0%, transparent 100%);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Rajdhani', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--gradient-dark);
+    background-attachment: fixed;
+    transition: background-color 200ms ease-out, color 200ms ease-out;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Orbitron', sans-serif;
+  }
+
+  /* Theme overrides */
+  [data-theme="authority"] {
+    /* Uses the base values defined on :root for the control-room dark look */
+  }
+
+  [data-theme="daylight"] {
+    --background: 210 10% 96%;
+    --foreground: 210 15% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 210 15% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 15% 15%;
+
+    --primary: 205 90% 40%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 10% 90%;
+    --secondary-foreground: 210 15% 20%;
+
+    --muted: 210 8% 85%;
+    --muted-foreground: 210 10% 35%;
+
+    --border: 210 12% 80%;
+
+    --signal-green: 140 55% 45%;
+    --signal-amber: 40 90% 55%;
+    --signal-red: 0 75% 55%;
+  }
+
+  /* Emergency-focus visuals are handled by status colors within the base theme. */
+}
+
+@layer components {
+  .glass-card {
+    @apply relative overflow-hidden;
+    background: linear-gradient(145deg, 
+      hsl(var(--card)) 0%, 
+      hsl(220 30% 10%) 100%
+    );
+    border: 1px solid hsl(var(--glass-border));
+    box-shadow: 
+      0 8px 32px hsl(220 50% 5% / 0.5),
+      0 0 0 1px hsl(200 50% 40% / 0.1),
+      inset 0 1px 0 hsl(200 50% 60% / 0.1);
+  }
+
+  .glass-card::before {
+    content: '';
+    @apply absolute inset-0 pointer-events-none;
+    background: var(--gradient-glow);
+    opacity: 0.5;
+  }
+
+  .glow-text {
+    text-shadow: 0 0 20px hsl(var(--glow-primary) / 0.5),
+                 0 0 40px hsl(var(--glow-primary) / 0.3);
+  }
+
+  .glow-emergency {
+    text-shadow: 0 0 20px hsl(var(--glow-emergency) / 0.6),
+                 0 0 32px hsl(var(--glow-emergency) / 0.4);
+  }
+
+  .signal-glow-green {
+    box-shadow: 0 0 15px hsl(var(--signal-green) / 0.8),
+                0 0 30px hsl(var(--signal-green) / 0.5),
+                inset 0 0 10px hsl(var(--signal-green) / 0.3);
+  }
+
+  .signal-glow-red {
+    box-shadow: 0 0 15px hsl(var(--signal-red) / 0.8),
+                0 0 30px hsl(var(--signal-red) / 0.5),
+                inset 0 0 10px hsl(var(--signal-red) / 0.3);
+  }
+
+  .signal-glow-amber {
+    box-shadow: 0 0 15px hsl(var(--signal-amber) / 0.8),
+                0 0 30px hsl(var(--signal-amber) / 0.5),
+                inset 0 0 10px hsl(var(--signal-amber) / 0.3);
+  }
+
+  /* Smooth light fade transitions for signal lamps */
+  .signal-light {
+    transition: background-color 280ms ease-out, box-shadow 280ms ease-out, transform 200ms ease-out;
+  }
+
+  .emergency-banner {
+    @apply fixed left-0 right-0 top-0 z-30 flex items-center justify-between px-6 py-3 bg-status-emergency/95 text-destructive-foreground shadow-2xl border-b border-status-emergency/70;
+    animation: slide-down-emergency 260ms ease-out forwards;
+  }
+
+  .card-3d {
+    transform-style: preserve-3d;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .card-3d:hover {
+    transform: translateY(-4px) rotateX(2deg);
+    box-shadow: 
+      0 20px 40px hsl(220 50% 5% / 0.6),
+      0 0 0 1px hsl(200 50% 40% / 0.2),
+      0 0 30px hsl(var(--glow-primary) / 0.1);
+  }
+
+  .status-badge {
+    @apply px-4 py-2 rounded-full text-sm font-semibold tracking-wider;
+    font-family: 'Orbitron', sans-serif;
+  }
+
+  .status-badge-normal {
+    @apply status-badge bg-status-normal/20 text-status-normal border border-status-normal/40;
+    box-shadow: 0 0 15px hsl(var(--status-normal) / 0.3);
+  }
+
+  .status-badge-emergency {
+    @apply status-badge bg-status-emergency/20 text-status-emergency border border-status-emergency/40;
+    box-shadow: 0 0 15px hsl(var(--status-emergency) / 0.5);
+  }
+
+  .upload-zone {
+    @apply relative border-2 border-dashed rounded-xl p-6 transition-all duration-300;
+    border-color: hsl(var(--border));
+    background: linear-gradient(145deg, hsl(var(--muted) / 0.3) 0%, transparent 100%);
+  }
+
+  .upload-zone:hover {
+    border-color: hsl(var(--primary));
+    background: linear-gradient(145deg, hsl(var(--primary) / 0.1) 0%, transparent 100%);
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.2);
+  }
+
+  .analyzing-overlay {
+    @apply absolute inset-0 flex items-center justify-center;
+    background: hsl(var(--background) / 0.9);
+  }
+
+  .scanner-line {
+    @apply absolute left-0 right-0 h-1 bg-primary;
+    animation: scan 2s ease-in-out infinite;
+    box-shadow: 0 0 20px hsl(var(--primary));
+  }
+}
+
+@layer utilities {
+  @keyframes slide-down-emergency {
+    0% {
+      transform: translateY(-100%);
+      opacity: 0;
+    }
+    100% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+}

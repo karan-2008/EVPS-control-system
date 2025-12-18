@@ -1,0 +1,4 @@
+project_id = "ugnhxhpypbbnbacbreyh"
+
+[functions.analyze-traffic]
+verify_jwt = false
